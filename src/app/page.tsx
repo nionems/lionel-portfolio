@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import RecentProjects from "@/components/RecentProjects";
 import ResumeButton from "@/components/ResumeButton";
 import ProfileImage from "@/components/ProfileImage";

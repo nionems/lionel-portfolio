@@ -6,6 +6,7 @@ import { getProjects, Project } from '@/lib/projectService';
 import { getMediaByProject, MediaItem } from '@/lib/mediaService';
 import VideoModal from '@/components/VideoModal';
 import VideoThumbnail from '@/components/VideoThumbnail';
+import MediaImage from '@/components/MediaImage';
 
 export default function ProjectDetails() {
   const params = useParams();
@@ -254,10 +255,12 @@ export default function ProjectDetails() {
                   <div className="w-full h-full relative">
                     {media[currentSlide].type === 'image' ? (
                       <div className="w-full h-full relative">
-                        <img
+                        <MediaImage
                           src={media[currentSlide].url}
                           alt={media[currentSlide].title}
-                          className={`w-full h-full object-${imageFit}`}
+                          sizes="(max-width: 1024px) 100vw, 1024px"
+                          priority
+                          className={`object-${imageFit}`}
                         />
                         <button
                           onClick={() => window.open(media[currentSlide].url, '_blank')}
@@ -348,10 +351,11 @@ export default function ProjectDetails() {
                       }`}
                     >
                       {item.type === 'image' ? (
-                        <img
+                        <MediaImage
                           src={item.url}
                           alt={item.title}
-                          className="w-full h-full object-contain"
+                          sizes="96px"
+                          className="object-contain"
                         />
                       ) : item.type === 'video' ? (
                         <VideoThumbnail

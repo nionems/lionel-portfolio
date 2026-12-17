@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(user);
           setLoading(false);
         });
-      } catch (error) {
+      } catch {
         console.log('Firebase not available, using static auth state');
         setLoading(false);
       }

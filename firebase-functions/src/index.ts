@@ -5,6 +5,15 @@ import * as nodemailer from 'nodemailer';
 // Initialize Firebase Admin
 admin.initializeApp();
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Create a nodemailer transporter
 const transporter = nodemailer.createTransporter({
   service: 'gmail',
@@ -25,14 +34,14 @@ export const sendContactEmail = functions.firestore
     const mailOptions = {
       from: functions.config().gmail.user,
       to: 'coevoetlionel@gmail.com', // Your email address
-      subject: `New Contact Form Submission - ${messageData.firstName} ${messageData.lastName}`,
+      subject: `New Contact Form Submission - ${escapeHtml(messageData.firstName)} ${escapeHtml(messageData.lastName)}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${messageData.firstName} ${messageData.lastName}</p>
-        <p><strong>Email:</strong> ${messageData.email}</p>
-        <p><strong>Subject:</strong> ${messageData.subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(messageData.firstName)} ${escapeHtml(messageData.lastName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(messageData.email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(messageData.subject)}</p>
         <p><strong>Message:</strong></p>
-        <p>${messageData.message.replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(messageData.message).replace(/\n/g, '<br>')}</p>
         <hr>
         <p><em>This message was sent from your portfolio contact form.</em></p>
         <p><em>Message ID: ${messageId}</em></p>
@@ -62,10 +71,8 @@ export const sendAutoReply = functions.firestore
       subject: 'Thank you for contacting Lionel Coevoet',
       html: `
         <h2>Thank you for your message!</h2>
-        <p>Hi ${messageData.firstName},</p>
+        <p>Hi ${escapeHtml(messageData.firstName)},</p>
         <p>Thank you for reaching out through my portfolio contact form. I have received your message and will get back to you as soon as possible.</p>
-        <p><strong>Your message:</strong></p>
-        <p><em>"${messageData.message}"</em></p>
         <hr>
         <p>Best regards,<br>Lionel Coevoet</p>
         <p><em>This is an automated response. Please do not reply to this email.</em></p>

@@ -12,6 +12,7 @@ import ProjectManager from '@/components/ProjectManager';
 import CaseStudyManager from '@/components/CaseStudyManager';
 import VideoModal from '@/components/VideoModal';
 import VideoThumbnail from '@/components/VideoThumbnail';
+import MediaImage from '@/components/MediaImage';
 
 export default function AdminDashboard() {
   const { user, loading } = useAuth();
@@ -74,7 +75,7 @@ export default function AdminDashboard() {
       const resumeRef = ref(storage, 'resume/resume.pdf');
       const url = await getDownloadURL(resumeRef);
       setCurrentResume(url);
-    } catch (error) {
+    } catch {
       // Resume doesn't exist yet
       setCurrentResume(null);
     }
@@ -228,7 +229,7 @@ export default function AdminDashboard() {
       setFormData({ title: '', description: '', files: [], projectId: '', projectName: '', selectedMediaIds: [] });
       loadMediaItems();
       refreshProjectList(); // Refresh project list after media assignment
-    } catch (error) {
+    } catch {
       setUploadStatus({
         type: 'error',
         message: 'Failed to process media. Please try again.',
@@ -592,10 +593,12 @@ export default function AdminDashboard() {
                           </div>
                           
                           {item.type === 'image' ? (
-                            <img
+                            <MediaImage
                               src={item.url}
                               alt={item.title}
-                              className="mt-3 w-full h-32 object-cover rounded-lg"
+                              wrapperClassName="mt-3 w-full h-32"
+                              sizes="300px"
+                              className="object-cover rounded-lg"
                             />
                           ) : item.type === 'video' ? (
                             <div className="mt-3 relative">

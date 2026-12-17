@@ -61,7 +61,7 @@ export default function ContactForm() {
           message: result.error || 'Failed to send message. Please try again.',
         });
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus({
         type: 'error',
         message: 'An unexpected error occurred. Please try again.',

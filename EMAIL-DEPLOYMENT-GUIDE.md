@@ -21,13 +21,13 @@ Environment variables (`GMAIL_USER` and `GMAIL_APP_PASSWORD`) are not configured
 
    ```
    Name: GMAIL_USER
-   Value: coevoetlionel@gmail.com
+   Value: your-email@gmail.com
    Environment: Production, Preview, Development
    ```
 
    ```
    Name: GMAIL_APP_PASSWORD
-   Value: vnwg dtty ohpf gzgd
+   Value: your-16-char-app-password
    Environment: Production, Preview, Development
    ```
 
@@ -44,7 +44,7 @@ Environment variables (`GMAIL_USER` and `GMAIL_APP_PASSWORD`) are not configured
    - Make sure you have an app password for "Mail"
 
 2. **App Password Format**:
-   - Should be 16 characters: `vnwg dtty ohpf gzgd`
+   - Should be 16 characters: `your-16-char-app-password`
    - No spaces in the actual password (spaces are just for readability)
 
 ### Step 3: Test Email Functionality
@@ -146,3 +146,7 @@ If you're still having issues, check:
 2. Gmail app password validity
 3. Network connectivity from Vercel to Gmail
 4. Consider switching to a dedicated email service
+
+## Optional: separate inbox for contact messages
+
+Set `CONTACT_TO_EMAIL` to send contact-form notifications to a different address. If it is not set, they go to `GMAIL_USER`. Replying to a notification replies to the visitor (it sets Reply-To).
