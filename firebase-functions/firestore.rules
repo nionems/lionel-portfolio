@@ -1,10 +1,30 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow read/write access to all documents for now
-    // In production, you should implement proper security rules
+    // Only the portfolio owner may write. Replace REPLACE_WITH_ADMIN_UID with
+    // your user's UID from Firebase Console > Authentication > Users.
+    // A plain "signed in" check is not enough: anyone can create an account.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+    }
+
+    // Public portfolio content: anyone can read, only the admin can change it.
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /caseStudies/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /media/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Everything else (e.g. contactMessages) is admin-only.
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if isAdmin();
     }
   }
 }

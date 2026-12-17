@@ -6,6 +6,7 @@ import { getProjects, Project } from '@/lib/projectService';
 import { getMediaByProject, MediaItem } from '@/lib/mediaService';
 import VideoModal from '@/components/VideoModal';
 import VideoThumbnail from '@/components/VideoThumbnail';
+import MediaImage from '@/components/MediaImage';
 
 export default function PortfolioGrid() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -171,10 +172,11 @@ export default function PortfolioGrid() {
               <div className={`h-32 sm:h-40 md:h-44 lg:h-48 bg-gradient-to-br ${gradientColors[index % gradientColors.length]} flex items-center justify-center relative overflow-hidden`}>
                 {firstMedia ? (
                   firstMedia.type === 'image' ? (
-                    <img
+                    <MediaImage
                       src={firstMedia.url}
                       alt={firstMedia.title}
-                      className="w-full h-full object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
                     />
                   ) : firstMedia.type === 'video' ? (
                     <VideoThumbnail

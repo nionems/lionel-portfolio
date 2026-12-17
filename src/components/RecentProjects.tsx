@@ -6,6 +6,7 @@ import { getProjects, Project } from '@/lib/projectService';
 import { getMediaByProject, MediaItem } from '@/lib/mediaService';
 import VideoModal from '@/components/VideoModal';
 import VideoThumbnail from '@/components/VideoThumbnail';
+import MediaImage from '@/components/MediaImage';
 
 export default function RecentProjects() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -157,10 +158,11 @@ export default function RecentProjects() {
                 <div className={`w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r ${gradientColors[index % gradientColors.length]} rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0`}>
                   {firstMedia ? (
                     firstMedia.type === 'image' ? (
-                      <img
+                      <MediaImage
                         src={firstMedia.url}
                         alt={firstMedia.title}
-                        className="w-full h-full object-cover rounded-xl md:rounded-2xl"
+                        sizes="64px"
+                        className="object-cover rounded-xl md:rounded-2xl"
                       />
                     ) : firstMedia.type === 'video' ? (
                       <VideoThumbnail

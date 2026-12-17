@@ -17,20 +17,6 @@ export default function AdminIndex() {
             </a>
             
             <a 
-              href="/admin/setup"
-              className="block w-full text-center px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Setup Admin User
-            </a>
-            
-            <a 
-              href="/admin/test"
-              className="block w-full text-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-            >
-              Test Authentication
-            </a>
-            
-            <a 
               href="/admin/dashboard"
               className="block w-full text-center px-4 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
             >

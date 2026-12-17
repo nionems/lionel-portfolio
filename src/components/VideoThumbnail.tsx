@@ -82,6 +82,8 @@ export default function VideoThumbnail({
         </div>
       ) : (
         <div className="relative w-full h-full">
+          {/* Plain <img>: the thumbnail is usually a canvas data URL, which next/image cannot optimize. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={thumbnailUrl || videoUrl + '?thumb=1'}
             alt={alt}

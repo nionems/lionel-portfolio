@@ -6,19 +6,19 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/_next/', '/test-firebase/'],
+        disallow: ['/admin/', '/api/', '/_next/'],
         crawlDelay: 1,
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/_next/', '/test-firebase/'],
+        disallow: ['/admin/', '/api/', '/_next/'],
         crawlDelay: 0,
       },
       {
         userAgent: 'Bingbot',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/_next/', '/test-firebase/'],
+        disallow: ['/admin/', '/api/', '/_next/'],
         crawlDelay: 1,
       },
     ],

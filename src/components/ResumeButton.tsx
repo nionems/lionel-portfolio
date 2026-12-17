@@ -33,16 +33,9 @@ export default function ResumeButton() {
     );
   }
 
+  // Hide the button rather than showing a disabled "Unavailable" state.
   if (!resumeUrl) {
-    return (
-      <button 
-        disabled
-        className="button-primary text-center opacity-50 cursor-not-allowed"
-        title="Resume not available"
-      >
-        📄 Resume Unavailable
-      </button>
-    );
+    return null;
   }
 
   return (

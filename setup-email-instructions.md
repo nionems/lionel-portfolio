@@ -29,7 +29,7 @@ npm install
 
 ## Step 6: Configure Firebase Functions
 ```bash
-firebase functions:config:set gmail.user="coevoetlionel@gmail.com"
+firebase functions:config:set gmail.user="your-email@gmail.com"
 firebase functions:config:set gmail.password="your-16-character-app-password"
 ```
 

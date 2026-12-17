@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { getCaseStudies } from "@/lib/caseStudyService";
 import { getMediaItems, MediaItem } from "@/lib/mediaService";
 import VideoThumbnail from "@/components/VideoThumbnail";
+import MediaImage from '@/components/MediaImage';
 
 // Static case studies for build time
 const staticCaseStudies = [
@@ -65,7 +66,7 @@ export default function CaseStudiesPage() {
         
         setCaseStudies(dynamicCaseStudies as typeof staticCaseStudies);
         setMediaItems(dynamicMediaItems);
-      } catch (error) {
+      } catch {
         console.log('Using static case studies data');
         // Continue with static data
       } finally {
@@ -131,10 +132,11 @@ export default function CaseStudiesPage() {
               <div className={`h-40 sm:h-48 md:h-56 lg:h-64 bg-gradient-to-br ${gradientColor} flex items-center justify-center`}>
                 {featuredMedia ? (
                   featuredMedia.type === 'image' ? (
-                    <img
+                    <MediaImage
                       src={featuredMedia.url}
                       alt={caseStudy.title}
-                      className="w-full h-full object-cover"
+                      sizes="(max-width: 1280px) 100vw, 1280px"
+                      className="object-cover"
                     />
                   ) : (
                     <VideoThumbnail
